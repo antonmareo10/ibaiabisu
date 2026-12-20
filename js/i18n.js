@@ -51,7 +51,7 @@ export const TEXTOS = {
     v_depth_top: '{T} urteko uholdearekin, urak 3 m-tik gorako sakonera izango luke atarian.',
     v_depth_near: '{T} urteko uholdearekin, urak {r} arteko sakonera izango luke atariaren inguruan (10 m).',
     v_depth_none: 'Sakonera-rasterrak ez du baliorik ematen puntu honetan.',
-    v_revision: 'URAk «berrikusten ari den eremu» gisa markatu du puntu hau.',
+    v_revision: 'URAk «berrikuspenean dagoen eremu» gisa markatu du puntu hau.',
     v_mismatch: 'Kartografia eta sakonera-rasterra ez datoz bat puntu honetan. Azterlan desberdinetakoak izan daitezke; begiratu mapa ofiziala.',
     range: '{a} eta {b} m',
     range_cell: '{a}–{b} m',
@@ -126,7 +126,7 @@ export const TEXTOS = {
     ],
     nots: [
       'Euskalmeten abisuak eta ibaien uneko maila. Euskalmeten APIak erregistroa eta gako bat (JWT) eskatzen ditu, eta prototipoak ez du gakorik erabiltzen.',
-      'Abisuetarako harpidetza, posta edo jakinarazpen bidez.',
+      'Abisuetarako harpidetza, posta elektroniko edo jakinarazpen bidez.',
       'Udalentzako eta babes zibilerako atari-zerrendak.',
       'Jarraibideak beheko solairuaren erabileraren arabera: etxebizitza, garajea edo denda.',
       'Euskadiko atari guztien aurretiko kalkulua. Hemen kontsulta bakoitza unean egiten da.',
@@ -135,8 +135,8 @@ export const TEXTOS = {
     // Pie
     src_title: 'Datu-iturriak eta lizentziak',
     src_license: 'Open Data Euskadiko datuak CC BY 4.0 lizentziarekin erabiltzen dira. Ortoargazkia: «Eusko Jaurlaritza / Gobierno Vasco. geoEuskadi». Mapa-liburutegia: Leaflet (BSD-2-Clause).',
-    privacy: 'Pribatutasuna: zure nabigatzaileak zuzenean galdetzen die Eusko Jaurlaritzaren zerbitzuei. Ez dago zerbitzari propiorik, analitikarik, ez cookierik. Hizkuntza bakarrik gordetzen da zure gailuan.',
-    emergency: 'Tresna honek ez ditu Euskalmeten abisuak eta 112 ordezkatzen.',
+    privacy: 'Pribatutasuna: zure nabigatzaileak zuzenean galdetzen die Eusko Jaurlaritzaren zerbitzuei. Ez dago zerbitzari propiorik, ez analitikarik, ez cookierik. Hizkuntza bakarrik gordetzen da zure gailuan.',
+    emergency: 'Tresna honek ez ditu ordezkatzen Euskalmeten abisuak, ezta 112 ere.',
     author: 'Egilea: Antonio González Fernández.',
     contest: 'Open Data Euskadi 2026 lehiaketa, Ideiak modalitatea, «Ingurumena eta Jasangarritasuna» kategoria.',
     s_carto: 'EAEko uholde-arriskuaren kartografia (URA)',
