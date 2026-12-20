@@ -1,0 +1,13 @@
+{
+  "name": "ibaiabisu-prototipo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototipoa · Prototipo: zure ataria uholde-arriskuko eremuan dago? · ¿Está tu portal en zona inundable?",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "test:vivo": "node --test tests/zerbitzuak-zuzenean.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

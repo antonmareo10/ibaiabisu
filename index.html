@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ibaiabisu · Prototipoa · Zure ataria uholde-arriskuko eremuan dago?</title>
+<meta name="description" content="Idatzi zure helbidea eta ikusi zure ataria uholde-arriskuko eremuan dagoen eta ura noraino irits daitekeen. Escribe tu dirección y mira si tu portal está en zona inundable y con qué calado. Prototipo con datos abiertos de URA y del Gobierno Vasco.">
+<meta name="theme-color" content="#0f3550">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/app.css">
+<meta property="og:title" content="Ibaiabisu · Prototipoa / Prototipo">
+<meta property="og:description" content="Zure ataria uholde-arriskuko eremuan dago? · ¿Está tu portal en zona inundable?">
+<meta property="og:type" content="website">
+<script src="vendor/leaflet/leaflet.js" defer></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Joan eduki nagusira</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="./">
+      <svg class="brand__mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><path d="M4 12c4-4 8 4 12 0s8 4 12 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M4 21c4-4 8 4 12 0s8 4 12 0" fill="none" stroke="#7cc4ee" stroke-width="3" stroke-linecap="round"/></svg>
+      <span class="brand__name">Ibaiabisu</span>
+      <span class="badge" data-i18n="badge">Prototipoa</span>
+    </a>
+    <nav class="lang" aria-labelledby="lang-label">
+      <span id="lang-label" class="sr-only" data-i18n="lang_label">Hizkuntza</span>
+      <button type="button" class="lang__btn" data-lang="eu" lang="eu" aria-pressed="true">Euskara</button>
+      <button type="button" class="lang__btn" data-lang="es" lang="es" aria-pressed="false">Castellano</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="kicker" data-i18n="hero_kicker">Ibaiabisu ideiaren prototipoa</p>
+      <h1 id="hero-title" data-i18n="hero_title">Zure ataria uholde-arriskuko eremuan dago?</h1>
+      <p class="lead" data-i18n="hero_lead"></p>
+    </div>
+  </section>
+
+  <section class="search wrap" aria-labelledby="form-title">
+    <form id="form" class="card form" novalidate>
+      <h2 id="form-title" data-i18n="form_title">Bilatu zure ataria</h2>
+      <div class="form__grid">
+        <div class="field field--muni">
+          <label for="muni" data-i18n="f_muni">Udalerria</label>
+          <input id="muni" name="muni" list="muni-list" autocomplete="off" required data-i18n-ph="f_muni_ph" aria-describedby="muni-err">
+          <datalist id="muni-list"></datalist>
+          <p class="err" id="muni-err" hidden></p>
+        </div>
+        <div class="field field--street">
+          <label for="street" data-i18n="f_street">Kalea</label>
+          <input id="street" name="street" autocomplete="off" required minlength="3" data-i18n-ph="f_street_ph" aria-describedby="street-hint street-err">
+          <p class="hint" id="street-hint" data-i18n="f_street_hint"></p>
+          <p class="err" id="street-err" hidden></p>
+        </div>
+        <div class="field field--num">
+          <label for="num"><span data-i18n="f_number">Zenbakia</span> <span class="opt" data-i18n="f_number_hint">Aukerakoa</span></label>
+          <input id="num" name="num" autocomplete="off" maxlength="8">
+        </div>
+        <div class="field field--go">
+          <button type="submit" class="btn btn--go" data-i18n="f_submit">Bilatu</button>
+        </div>
+      </div>
+      <p class="examples"><span data-i18n="examples">Probatu adibide batekin:</span>
+        <button type="button" class="chip chip--wet" data-ex="20|069|Martutene|11"><span class="dot dot--wet" aria-hidden="true"></span><span data-i18n="ex_wet">Martutene pasealekua 11, Donostia (uholde-eremuan)</span></button>
+        <button type="button" class="chip" data-ex="20|069|Aldapeta|3"><span class="dot dot--dry" aria-hidden="true"></span><span data-i18n="ex_dry">Aldapeta galtzada 3, Donostia (eremutik kanpo)</span></button>
+      </p>
+    </form>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="results" class="results"></div>
+  </section>
+
+  <section class="read" aria-labelledby="read-title">
+    <div class="wrap">
+      <p class="kicker kicker--light" data-i18n="read_kicker">Nola irakurri</p>
+      <h2 id="read-title" data-i18n="read_title">«100 urteko uholdea» ez da 100 urtean behin gertatzen</h2>
+      <p class="read__lead" data-i18n="read_lead"></p>
+      <div class="table-wrap table-wrap--dark" id="prob-wrap" tabindex="0" role="region"><table class="tbl tbl--dark" id="prob-table"></table></div>
+      <p class="note note--light" data-i18n="read_note"></p>
+    </div>
+  </section>
+
+  <section class="about wrap" aria-labelledby="about-title">
+    <h2 id="about-title" data-i18n="about_title">Prototipo honek zer egiten duen eta zer ez</h2>
+    <p data-i18n="about_intro"></p>
+    <div class="about__cols">
+      <div class="card about__card">
+        <h3 data-i18n="does_title">Egiten duena, datu errealekin</h3>
+        <ul id="does-list" class="ticks"></ul>
+      </div>
+      <div class="card about__card">
+        <h3 data-i18n="not_title">Oraindik egiten ez duena</h3>
+        <ul id="not-list" class="crosses"></ul>
+      </div>
+    </div>
+    <p class="muted" data-i18n="about_limits"></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <h2 class="foot__h" data-i18n="src_title">Datu-iturriak eta lizentziak</h2>
+    <ul id="sources" class="sources"></ul>
+    <p data-i18n="src_license"></p>
+    <p data-i18n="privacy"></p>
+    <p data-i18n="emergency"></p>
+    <p><span data-i18n="author"></span> <span data-i18n="contest"></span></p>
+  </div>
+</footer>
+<noscript><p class="wrap">Webgune honek JavaScript behar du · Esta web necesita JavaScript.</p></noscript>
+</body>
+</html>
